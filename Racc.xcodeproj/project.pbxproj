@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		6014A39230E58F7A003CE980 /* RubberBandSingle.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 6014A31730E58ECF003CE980 /* RubberBandSingle.cpp */; };
 		602B70472DE1FD4400A02D56 /* FilePicker in Frameworks */ = {isa = PBXBuildFile; productRef = 602B70462DE1FD4400A02D56 /* FilePicker */; };
 		60B706B12DE472F800451F48 /* Waveform in Frameworks */ = {isa = PBXBuildFile; productRef = 60B706B02DE472F800451F48 /* Waveform */; };
 		60DB6CAB2DE0DC9B0001DA80 /* Controls in Frameworks */ = {isa = PBXBuildFile; productRef = 60DB6CAA2DE0DC9B0001DA80 /* Controls */; };
@@ -30,6 +31,175 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		6014A2C830E58ECF003CE980 /* macos-ios.yml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = "macos-ios.yml"; sourceTree = "<group>"; };
+		6014A2C930E58ECF003CE980 /* windows.yml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = windows.yml; sourceTree = "<group>"; };
+		6014A2CC30E58ECF003CE980 /* RubberBandTest.java */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.java; path = RubberBandTest.java; sourceTree = "<group>"; };
+		6014A2CE30E58ECF003CE980 /* RubberBandLiveShifter.java */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.java; path = RubberBandLiveShifter.java; sourceTree = "<group>"; };
+		6014A2CF30E58ECF003CE980 /* RubberBandStretcher.java */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.java; path = RubberBandStretcher.java; sourceTree = "<group>"; };
+		6014A2D330E58ECF003CE980 /* ios.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = ios.txt; sourceTree = "<group>"; };
+		6014A2D430E58ECF003CE980 /* ios-simulator.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "ios-simulator.txt"; sourceTree = "<group>"; };
+		6014A2D530E58ECF003CE980 /* macos-arm64.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "macos-arm64.txt"; sourceTree = "<group>"; };
+		6014A2D630E58ECF003CE980 /* macos-universal.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "macos-universal.txt"; sourceTree = "<group>"; };
+		6014A2D730E58ECF003CE980 /* macos-x86_64.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "macos-x86_64.txt"; sourceTree = "<group>"; };
+		6014A2D830E58ECF003CE980 /* windows-cl.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "windows-cl.txt"; sourceTree = "<group>"; };
+		6014A2D930E58ECF003CE980 /* windows-clang.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "windows-clang.txt"; sourceTree = "<group>"; };
+		6014A2DB30E58ECF003CE980 /* dllmain.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = dllmain.cpp; sourceTree = "<group>"; };
+		6014A2DC30E58ECF003CE980 /* rubberband-dll.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "rubberband-dll.cpp"; sourceTree = "<group>"; };
+		6014A2DD30E58ECF003CE980 /* stdafx.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = stdafx.h; sourceTree = "<group>"; };
+		6014A2DE30E58ECF003CE980 /* stdafx.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = stdafx.cpp; sourceTree = "<group>"; };
+		6014A2DF30E58ECF003CE980 /* targetver.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = targetver.h; sourceTree = "<group>"; };
+		6014A2E130E58ECF003CE980 /* Install.ps1 */ = {isa = PBXFileReference; lastKnownFileType = text; path = Install.ps1; sourceTree = "<group>"; };
+		6014A2E230E58ECF003CE980 /* rubberband-sharp.csproj */ = {isa = PBXFileReference; lastKnownFileType = text; path = "rubberband-sharp.csproj"; sourceTree = "<group>"; };
+		6014A2E330E58ECF003CE980 /* rubberband-sharp.nuspec */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "rubberband-sharp.nuspec"; sourceTree = "<group>"; };
+		6014A2E430E58ECF003CE980 /* rubberband-sharp.targets */ = {isa = PBXFileReference; lastKnownFileType = text; path = "rubberband-sharp.targets"; sourceTree = "<group>"; };
+		6014A2E530E58ECF003CE980 /* RubberBandNativeMethods.cs */ = {isa = PBXFileReference; lastKnownFileType = text; path = RubberBandNativeMethods.cs; sourceTree = "<group>"; };
+		6014A2E630E58ECF003CE980 /* RubberBandNativeMethodsWin32.cs */ = {isa = PBXFileReference; lastKnownFileType = text; path = RubberBandNativeMethodsWin32.cs; sourceTree = "<group>"; };
+		6014A2E730E58ECF003CE980 /* RubberBandNativeMethodsx64.cs */ = {isa = PBXFileReference; lastKnownFileType = text; path = RubberBandNativeMethodsx64.cs; sourceTree = "<group>"; };
+		6014A2E830E58ECF003CE980 /* RubberBandStretcher.cs */ = {isa = PBXFileReference; lastKnownFileType = text; path = RubberBandStretcher.cs; sourceTree = "<group>"; };
+		6014A2EA30E58ECF003CE980 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		6014A2EB30E58ECF003CE980 /* rubberband.sln */ = {isa = PBXFileReference; lastKnownFileType = text; path = rubberband.sln; sourceTree = "<group>"; };
+		6014A2EC30E58ECF003CE980 /* rubberband-dll.vcxproj */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "rubberband-dll.vcxproj"; sourceTree = "<group>"; };
+		6014A2ED30E58ECF003CE980 /* rubberband-dll.vcxproj.filters */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "rubberband-dll.vcxproj.filters"; sourceTree = "<group>"; };
+		6014A2EE30E58ECF003CE980 /* rubberband-library.vcxproj */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "rubberband-library.vcxproj"; sourceTree = "<group>"; };
+		6014A2F030E58ECF003CE980 /* lv2-rubberband.ttl */ = {isa = PBXFileReference; lastKnownFileType = text; path = "lv2-rubberband.ttl"; sourceTree = "<group>"; };
+		6014A2F130E58ECF003CE980 /* manifest.ttl */ = {isa = PBXFileReference; lastKnownFileType = text; path = manifest.ttl; sourceTree = "<group>"; };
+		6014A2F330E58ECF003CE980 /* ladspa-plugin.list */ = {isa = PBXFileReference; lastKnownFileType = text; path = "ladspa-plugin.list"; sourceTree = "<group>"; };
+		6014A2F430E58ECF003CE980 /* ladspa-plugin.map */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.module-map"; path = "ladspa-plugin.map"; sourceTree = "<group>"; };
+		6014A2F530E58ECF003CE980 /* ladspa-rubberband.cat */ = {isa = PBXFileReference; lastKnownFileType = text; path = "ladspa-rubberband.cat"; sourceTree = "<group>"; };
+		6014A2F630E58ECF003CE980 /* ladspa-rubberband.rdf */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "ladspa-rubberband.rdf"; sourceTree = "<group>"; };
+		6014A2F730E58ECF003CE980 /* libmain-ladspa.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "libmain-ladspa.cpp"; sourceTree = "<group>"; };
+		6014A2F830E58ECF003CE980 /* libmain-lv2.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "libmain-lv2.cpp"; sourceTree = "<group>"; };
+		6014A2F930E58ECF003CE980 /* lv2-plugin.list */ = {isa = PBXFileReference; lastKnownFileType = text; path = "lv2-plugin.list"; sourceTree = "<group>"; };
+		6014A2FA30E58ECF003CE980 /* lv2-plugin.map */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.module-map"; path = "lv2-plugin.map"; sourceTree = "<group>"; };
+		6014A2FB30E58ECF003CE980 /* RubberBandLivePitchShifter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RubberBandLivePitchShifter.h; sourceTree = "<group>"; };
+		6014A2FC30E58ECF003CE980 /* RubberBandLivePitchShifter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = RubberBandLivePitchShifter.cpp; sourceTree = "<group>"; };
+		6014A2FD30E58ECF003CE980 /* RubberBandPitchShifter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RubberBandPitchShifter.h; sourceTree = "<group>"; };
+		6014A2FE30E58ECF003CE980 /* RubberBandPitchShifter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = RubberBandPitchShifter.cpp; sourceTree = "<group>"; };
+		6014A2FF30E58ECF003CE980 /* RubberBandR3PitchShifter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RubberBandR3PitchShifter.h; sourceTree = "<group>"; };
+		6014A30030E58ECF003CE980 /* RubberBandR3PitchShifter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = RubberBandR3PitchShifter.cpp; sourceTree = "<group>"; };
+		6014A30230E58ECF003CE980 /* main.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = main.cpp; sourceTree = "<group>"; };
+		6014A30430E58ECF003CE980 /* macos.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = macos.sh; sourceTree = "<group>"; };
+		6014A30530E58ECF003CE980 /* source.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = source.sh; sourceTree = "<group>"; };
+		6014A30630E58ECF003CE980 /* win.bat */ = {isa = PBXFileReference; lastKnownFileType = text; path = win.bat; sourceTree = "<group>"; };
+		6014A30830E58ECF003CE980 /* Dockerfile.in */ = {isa = PBXFileReference; lastKnownFileType = text; path = Dockerfile.in; sourceTree = "<group>"; };
+		6014A30930E58ECF003CE980 /* run.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = run.sh; sourceTree = "<group>"; };
+		6014A30B30E58ECF003CE980 /* Android.mk */ = {isa = PBXFileReference; lastKnownFileType = text; path = Android.mk; sourceTree = "<group>"; };
+		6014A30C30E58ECF003CE980 /* check.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = check.sh; sourceTree = "<group>"; };
+		6014A30D30E58ECF003CE980 /* Makefile.ios */ = {isa = PBXFileReference; lastKnownFileType = text; path = Makefile.ios; sourceTree = "<group>"; };
+		6014A30E30E58ECF003CE980 /* Makefile.linux */ = {isa = PBXFileReference; lastKnownFileType = text; path = Makefile.linux; sourceTree = "<group>"; };
+		6014A30F30E58ECF003CE980 /* Makefile.macos */ = {isa = PBXFileReference; lastKnownFileType = text; path = Makefile.macos; sourceTree = "<group>"; };
+		6014A31030E58ECF003CE980 /* Makefile.macos-universal */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Makefile.macos-universal"; sourceTree = "<group>"; };
+		6014A31130E58ECF003CE980 /* rubberband-library.vcxproj */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "rubberband-library.vcxproj"; sourceTree = "<group>"; };
+		6014A31330E58ECF003CE980 /* rubberband-c.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "rubberband-c.h"; sourceTree = "<group>"; };
+		6014A31430E58ECF003CE980 /* RubberBandLiveShifter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RubberBandLiveShifter.h; sourceTree = "<group>"; };
+		6014A31530E58ECF003CE980 /* RubberBandStretcher.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RubberBandStretcher.h; sourceTree = "<group>"; };
+		6014A31730E58ECF003CE980 /* RubberBandSingle.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = RubberBandSingle.cpp; sourceTree = "<group>"; };
+		6014A31930E58ECF003CE980 /* Allocators.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Allocators.h; sourceTree = "<group>"; };
+		6014A31A30E58ECF003CE980 /* Allocators.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Allocators.cpp; sourceTree = "<group>"; };
+		6014A31B30E58ECF003CE980 /* BQResampler.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BQResampler.h; sourceTree = "<group>"; };
+		6014A31C30E58ECF003CE980 /* BQResampler.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = BQResampler.cpp; sourceTree = "<group>"; };
+		6014A31D30E58ECF003CE980 /* FFT.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FFT.h; sourceTree = "<group>"; };
+		6014A31E30E58ECF003CE980 /* FFT.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = FFT.cpp; sourceTree = "<group>"; };
+		6014A31F30E58ECF003CE980 /* FixedVector.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FixedVector.h; sourceTree = "<group>"; };
+		6014A32030E58ECF003CE980 /* HistogramFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HistogramFilter.h; sourceTree = "<group>"; };
+		6014A32130E58ECF003CE980 /* Log.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Log.h; sourceTree = "<group>"; };
+		6014A32230E58ECF003CE980 /* Log.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Log.cpp; sourceTree = "<group>"; };
+		6014A32330E58ECF003CE980 /* mathmisc.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = mathmisc.h; sourceTree = "<group>"; };
+		6014A32430E58ECF003CE980 /* mathmisc.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = mathmisc.cpp; sourceTree = "<group>"; };
+		6014A32530E58ECF003CE980 /* MovingMedian.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MovingMedian.h; sourceTree = "<group>"; };
+		6014A32630E58ECF003CE980 /* Profiler.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Profiler.h; sourceTree = "<group>"; };
+		6014A32730E58ECF003CE980 /* Profiler.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Profiler.cpp; sourceTree = "<group>"; };
+		6014A32830E58ECF003CE980 /* Resampler.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Resampler.h; sourceTree = "<group>"; };
+		6014A32930E58ECF003CE980 /* Resampler.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Resampler.cpp; sourceTree = "<group>"; };
+		6014A32A30E58ECF003CE980 /* RingBuffer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RingBuffer.h; sourceTree = "<group>"; };
+		6014A32B30E58ECF003CE980 /* SampleFilter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SampleFilter.h; sourceTree = "<group>"; };
+		6014A32C30E58ECF003CE980 /* Scavenger.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Scavenger.h; sourceTree = "<group>"; };
+		6014A32D30E58ECF003CE980 /* SingleThreadRingBuffer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SingleThreadRingBuffer.h; sourceTree = "<group>"; };
+		6014A32E30E58ECF003CE980 /* StretchCalculator.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = StretchCalculator.h; sourceTree = "<group>"; };
+		6014A32F30E58ECF003CE980 /* StretchCalculator.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = StretchCalculator.cpp; sourceTree = "<group>"; };
+		6014A33030E58ECF003CE980 /* sysutils.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = sysutils.h; sourceTree = "<group>"; };
+		6014A33130E58ECF003CE980 /* sysutils.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = sysutils.cpp; sourceTree = "<group>"; };
+		6014A33230E58ECF003CE980 /* Thread.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Thread.h; sourceTree = "<group>"; };
+		6014A33330E58ECF003CE980 /* Thread.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Thread.cpp; sourceTree = "<group>"; };
+		6014A33430E58ECF003CE980 /* VectorOps.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VectorOps.h; sourceTree = "<group>"; };
+		6014A33530E58ECF003CE980 /* VectorOpsComplex.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VectorOpsComplex.h; sourceTree = "<group>"; };
+		6014A33630E58ECF003CE980 /* VectorOpsComplex.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = VectorOpsComplex.cpp; sourceTree = "<group>"; };
+		6014A33730E58ECF003CE980 /* Window.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Window.h; sourceTree = "<group>"; };
+		6014A33930E58ECF003CE980 /* float_cast.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = float_cast.h; sourceTree = "<group>"; };
+		6014A33B30E58ECF003CE980 /* getopt.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = getopt.h; sourceTree = "<group>"; };
+		6014A33C30E58ECF003CE980 /* getopt.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = getopt.c; sourceTree = "<group>"; };
+		6014A33D30E58ECF003CE980 /* getopt_long.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = getopt_long.c; sourceTree = "<group>"; };
+		6014A33E30E58ECF003CE980 /* unistd.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = unistd.h; sourceTree = "<group>"; };
+		6014A34030E58ECF003CE980 /* _kiss_fft_guts.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = _kiss_fft_guts.h; sourceTree = "<group>"; };
+		6014A34130E58ECF003CE980 /* COPYING */ = {isa = PBXFileReference; lastKnownFileType = text; path = COPYING; sourceTree = "<group>"; };
+		6014A34230E58ECF003CE980 /* kiss_fft.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = kiss_fft.h; sourceTree = "<group>"; };
+		6014A34330E58ECF003CE980 /* kiss_fft.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = kiss_fft.c; sourceTree = "<group>"; };
+		6014A34430E58ECF003CE980 /* kiss_fft_log.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = kiss_fft_log.h; sourceTree = "<group>"; };
+		6014A34530E58ECF003CE980 /* kiss_fftr.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = kiss_fftr.h; sourceTree = "<group>"; };
+		6014A34630E58ECF003CE980 /* kiss_fftr.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = kiss_fftr.c; sourceTree = "<group>"; };
+		6014A34830E58ECF003CE980 /* neon_mathfun.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = neon_mathfun.h; sourceTree = "<group>"; };
+		6014A34930E58ECF003CE980 /* sse_mathfun.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = sse_mathfun.h; sourceTree = "<group>"; };
+		6014A34B30E58ECF003CE980 /* COPYING */ = {isa = PBXFileReference; lastKnownFileType = text; path = COPYING; sourceTree = "<group>"; };
+		6014A34C30E58ECF003CE980 /* resample.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = resample.c; sourceTree = "<group>"; };
+		6014A34D30E58ECF003CE980 /* speex_resampler.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = speex_resampler.h; sourceTree = "<group>"; };
+		6014A35030E58ECF003CE980 /* AudioCurveCalculator.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AudioCurveCalculator.h; sourceTree = "<group>"; };
+		6014A35130E58ECF003CE980 /* AudioCurveCalculator.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = AudioCurveCalculator.cpp; sourceTree = "<group>"; };
+		6014A35230E58ECF003CE980 /* CompoundAudioCurve.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CompoundAudioCurve.h; sourceTree = "<group>"; };
+		6014A35330E58ECF003CE980 /* CompoundAudioCurve.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = CompoundAudioCurve.cpp; sourceTree = "<group>"; };
+		6014A35430E58ECF003CE980 /* HighFrequencyAudioCurve.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HighFrequencyAudioCurve.h; sourceTree = "<group>"; };
+		6014A35530E58ECF003CE980 /* HighFrequencyAudioCurve.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = HighFrequencyAudioCurve.cpp; sourceTree = "<group>"; };
+		6014A35630E58ECF003CE980 /* PercussiveAudioCurve.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PercussiveAudioCurve.h; sourceTree = "<group>"; };
+		6014A35730E58ECF003CE980 /* PercussiveAudioCurve.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = PercussiveAudioCurve.cpp; sourceTree = "<group>"; };
+		6014A35830E58ECF003CE980 /* R2Stretcher.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = R2Stretcher.h; sourceTree = "<group>"; };
+		6014A35930E58ECF003CE980 /* R2Stretcher.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = R2Stretcher.cpp; sourceTree = "<group>"; };
+		6014A35A30E58ECF003CE980 /* SilentAudioCurve.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SilentAudioCurve.h; sourceTree = "<group>"; };
+		6014A35B30E58ECF003CE980 /* SilentAudioCurve.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = SilentAudioCurve.cpp; sourceTree = "<group>"; };
+		6014A35C30E58ECF003CE980 /* SincWindow.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SincWindow.h; sourceTree = "<group>"; };
+		6014A35D30E58ECF003CE980 /* StretcherChannelData.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = StretcherChannelData.h; sourceTree = "<group>"; };
+		6014A35E30E58ECF003CE980 /* StretcherChannelData.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = StretcherChannelData.cpp; sourceTree = "<group>"; };
+		6014A35F30E58ECF003CE980 /* StretcherProcess.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = StretcherProcess.cpp; sourceTree = "<group>"; };
+		6014A36130E58ECF003CE980 /* BinClassifier.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BinClassifier.h; sourceTree = "<group>"; };
+		6014A36230E58ECF003CE980 /* BinSegmenter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BinSegmenter.h; sourceTree = "<group>"; };
+		6014A36330E58ECF003CE980 /* Guide.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Guide.h; sourceTree = "<group>"; };
+		6014A36430E58ECF003CE980 /* Peak.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Peak.h; sourceTree = "<group>"; };
+		6014A36530E58ECF003CE980 /* PhaseAdvance.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PhaseAdvance.h; sourceTree = "<group>"; };
+		6014A36630E58ECF003CE980 /* R3LiveShifter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = R3LiveShifter.h; sourceTree = "<group>"; };
+		6014A36730E58ECF003CE980 /* R3LiveShifter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = R3LiveShifter.cpp; sourceTree = "<group>"; };
+		6014A36830E58ECF003CE980 /* R3Stretcher.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = R3Stretcher.h; sourceTree = "<group>"; };
+		6014A36930E58ECF003CE980 /* R3Stretcher.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = R3Stretcher.cpp; sourceTree = "<group>"; };
+		6014A36B30E58ECF003CE980 /* RubberBandStretcherJNI.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = RubberBandStretcherJNI.cpp; sourceTree = "<group>"; };
+		6014A36D30E58ECF003CE980 /* test.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = test.cpp; sourceTree = "<group>"; };
+		6014A36E30E58ECF003CE980 /* TestAllocators.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = TestAllocators.cpp; sourceTree = "<group>"; };
+		6014A36F30E58ECF003CE980 /* TestBinClassifier.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = TestBinClassifier.cpp; sourceTree = "<group>"; };
+		6014A37030E58ECF003CE980 /* TestFFT.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = TestFFT.cpp; sourceTree = "<group>"; };
+		6014A37130E58ECF003CE980 /* TestLiveShifter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = TestLiveShifter.cpp; sourceTree = "<group>"; };
+		6014A37230E58ECF003CE980 /* TestResampler.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = TestResampler.cpp; sourceTree = "<group>"; };
+		6014A37330E58ECF003CE980 /* TestSignalBits.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = TestSignalBits.cpp; sourceTree = "<group>"; };
+		6014A37430E58ECF003CE980 /* TestStretchCalculator.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = TestStretchCalculator.cpp; sourceTree = "<group>"; };
+		6014A37530E58ECF003CE980 /* TestStretcher.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = TestStretcher.cpp; sourceTree = "<group>"; };
+		6014A37630E58ECF003CE980 /* TestVectorOps.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = TestVectorOps.cpp; sourceTree = "<group>"; };
+		6014A37730E58ECF003CE980 /* TestVectorOpsComplex.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = TestVectorOpsComplex.cpp; sourceTree = "<group>"; };
+		6014A37930E58ECF003CE980 /* rubberband-c.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "rubberband-c.cpp"; sourceTree = "<group>"; };
+		6014A37A30E58ECF003CE980 /* RubberBandLiveShifter.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = RubberBandLiveShifter.cpp; sourceTree = "<group>"; };
+		6014A37B30E58ECF003CE980 /* RubberBandStretcher.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = RubberBandStretcher.cpp; sourceTree = "<group>"; };
+		6014A37D30E58ECF003CE980 /* libmain.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = libmain.cpp; sourceTree = "<group>"; };
+		6014A37E30E58ECF003CE980 /* RubberBandVampPlugin.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RubberBandVampPlugin.h; sourceTree = "<group>"; };
+		6014A37F30E58ECF003CE980 /* RubberBandVampPlugin.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = RubberBandVampPlugin.cpp; sourceTree = "<group>"; };
+		6014A38030E58ECF003CE980 /* vamp-plugin.list */ = {isa = PBXFileReference; lastKnownFileType = text; path = "vamp-plugin.list"; sourceTree = "<group>"; };
+		6014A38130E58ECF003CE980 /* vamp-plugin.map */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.module-map"; path = "vamp-plugin.map"; sourceTree = "<group>"; };
+		6014A38230E58ECF003CE980 /* vamp-rubberband.cat */ = {isa = PBXFileReference; lastKnownFileType = text; path = "vamp-rubberband.cat"; sourceTree = "<group>"; };
+		6014A38430E58ECF003CE980 /* .build.yml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = .build.yml; sourceTree = "<group>"; };
+		6014A38530E58ECF003CE980 /* .hgignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .hgignore; sourceTree = "<group>"; };
+		6014A38630E58ECF003CE980 /* .hgtags */ = {isa = PBXFileReference; lastKnownFileType = text; path = .hgtags; sourceTree = "<group>"; };
+		6014A38730E58ECF003CE980 /* CHANGELOG */ = {isa = PBXFileReference; lastKnownFileType = text; path = CHANGELOG; sourceTree = "<group>"; };
+		6014A38830E58ECF003CE980 /* COMPILING.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = COMPILING.md; sourceTree = "<group>"; };
+		6014A38930E58ECF003CE980 /* CONTRIBUTING.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = CONTRIBUTING.md; sourceTree = "<group>"; };
+		6014A38A30E58ECF003CE980 /* COPYING */ = {isa = PBXFileReference; lastKnownFileType = text; path = COPYING; sourceTree = "<group>"; };
+		6014A38B30E58ECF003CE980 /* Doxyfile */ = {isa = PBXFileReference; lastKnownFileType = text; path = Doxyfile; sourceTree = "<group>"; };
+		6014A38C30E58ECF003CE980 /* meson.build */ = {isa = PBXFileReference; lastKnownFileType = text; path = meson.build; sourceTree = "<group>"; };
+		6014A38D30E58ECF003CE980 /* meson_options.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = meson_options.txt; sourceTree = "<group>"; };
+		6014A38E30E58ECF003CE980 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		6014A38F30E58ECF003CE980 /* rubberband.pc.in */ = {isa = PBXFileReference; lastKnownFileType = text; path = rubberband.pc.in; sourceTree = "<group>"; };
 		60DB6C7D2DE0DB210001DA80 /* Racc.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Racc.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		60DB6C8B2DE0DB230001DA80 /* RaccTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RaccTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		60DB6C952DE0DB230001DA80 /* RaccUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RaccUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -81,9 +251,434 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		6014A2CA30E58ECF003CE980 /* workflows */ = {
+			isa = PBXGroup;
+			children = (
+				6014A2C830E58ECF003CE980 /* macos-ios.yml */,
+				6014A2C930E58ECF003CE980 /* windows.yml */,
+			);
+			path = workflows;
+			sourceTree = "<group>";
+		};
+		6014A2CB30E58ECF003CE980 /* .github */ = {
+			isa = PBXGroup;
+			children = (
+				6014A2CA30E58ECF003CE980 /* workflows */,
+			);
+			path = .github;
+			sourceTree = "<group>";
+		};
+		6014A2CD30E58ECF003CE980 /* test */ = {
+			isa = PBXGroup;
+			children = (
+				6014A2CC30E58ECF003CE980 /* RubberBandTest.java */,
+			);
+			path = test;
+			sourceTree = "<group>";
+		};
+		6014A2D030E58ECF003CE980 /* rubberband */ = {
+			isa = PBXGroup;
+			children = (
+				6014A2CD30E58ECF003CE980 /* test */,
+				6014A2CE30E58ECF003CE980 /* RubberBandLiveShifter.java */,
+				6014A2CF30E58ECF003CE980 /* RubberBandStretcher.java */,
+			);
+			path = rubberband;
+			sourceTree = "<group>";
+		};
+		6014A2D130E58ECF003CE980 /* breakfastquay */ = {
+			isa = PBXGroup;
+			children = (
+				6014A2D030E58ECF003CE980 /* rubberband */,
+			);
+			path = breakfastquay;
+			sourceTree = "<group>";
+		};
+		6014A2D230E58ECF003CE980 /* com */ = {
+			isa = PBXGroup;
+			children = (
+				6014A2D130E58ECF003CE980 /* breakfastquay */,
+			);
+			path = com;
+			sourceTree = "<group>";
+		};
+		6014A2DA30E58ECF003CE980 /* cross */ = {
+			isa = PBXGroup;
+			children = (
+				6014A2D330E58ECF003CE980 /* ios.txt */,
+				6014A2D430E58ECF003CE980 /* ios-simulator.txt */,
+				6014A2D530E58ECF003CE980 /* macos-arm64.txt */,
+				6014A2D630E58ECF003CE980 /* macos-universal.txt */,
+				6014A2D730E58ECF003CE980 /* macos-x86_64.txt */,
+				6014A2D830E58ECF003CE980 /* windows-cl.txt */,
+				6014A2D930E58ECF003CE980 /* windows-clang.txt */,
+			);
+			path = cross;
+			sourceTree = "<group>";
+		};
+		6014A2E030E58ECF003CE980 /* rubberband-dll */ = {
+			isa = PBXGroup;
+			children = (
+				6014A2DB30E58ECF003CE980 /* dllmain.cpp */,
+				6014A2DC30E58ECF003CE980 /* rubberband-dll.cpp */,
+				6014A2DD30E58ECF003CE980 /* stdafx.h */,
+				6014A2DE30E58ECF003CE980 /* stdafx.cpp */,
+				6014A2DF30E58ECF003CE980 /* targetver.h */,
+			);
+			path = "rubberband-dll";
+			sourceTree = "<group>";
+		};
+		6014A2E930E58ECF003CE980 /* rubberband-sharp */ = {
+			isa = PBXGroup;
+			children = (
+				6014A2E130E58ECF003CE980 /* Install.ps1 */,
+				6014A2E230E58ECF003CE980 /* rubberband-sharp.csproj */,
+				6014A2E330E58ECF003CE980 /* rubberband-sharp.nuspec */,
+				6014A2E430E58ECF003CE980 /* rubberband-sharp.targets */,
+				6014A2E530E58ECF003CE980 /* RubberBandNativeMethods.cs */,
+				6014A2E630E58ECF003CE980 /* RubberBandNativeMethodsWin32.cs */,
+				6014A2E730E58ECF003CE980 /* RubberBandNativeMethodsx64.cs */,
+				6014A2E830E58ECF003CE980 /* RubberBandStretcher.cs */,
+			);
+			path = "rubberband-sharp";
+			sourceTree = "<group>";
+		};
+		6014A2EF30E58ECF003CE980 /* dotnet */ = {
+			isa = PBXGroup;
+			children = (
+				6014A2E030E58ECF003CE980 /* rubberband-dll */,
+				6014A2E930E58ECF003CE980 /* rubberband-sharp */,
+				6014A2EA30E58ECF003CE980 /* README.md */,
+				6014A2EB30E58ECF003CE980 /* rubberband.sln */,
+				6014A2EC30E58ECF003CE980 /* rubberband-dll.vcxproj */,
+				6014A2ED30E58ECF003CE980 /* rubberband-dll.vcxproj.filters */,
+				6014A2EE30E58ECF003CE980 /* rubberband-library.vcxproj */,
+			);
+			path = dotnet;
+			sourceTree = "<group>";
+		};
+		6014A2F230E58ECF003CE980 /* rubberband.lv2 */ = {
+			isa = PBXGroup;
+			children = (
+				6014A2F030E58ECF003CE980 /* lv2-rubberband.ttl */,
+				6014A2F130E58ECF003CE980 /* manifest.ttl */,
+			);
+			path = rubberband.lv2;
+			sourceTree = "<group>";
+		};
+		6014A30130E58ECF003CE980 /* ladspa-lv2 */ = {
+			isa = PBXGroup;
+			children = (
+				6014A2F230E58ECF003CE980 /* rubberband.lv2 */,
+				6014A2F330E58ECF003CE980 /* ladspa-plugin.list */,
+				6014A2F430E58ECF003CE980 /* ladspa-plugin.map */,
+				6014A2F530E58ECF003CE980 /* ladspa-rubberband.cat */,
+				6014A2F630E58ECF003CE980 /* ladspa-rubberband.rdf */,
+				6014A2F730E58ECF003CE980 /* libmain-ladspa.cpp */,
+				6014A2F830E58ECF003CE980 /* libmain-lv2.cpp */,
+				6014A2F930E58ECF003CE980 /* lv2-plugin.list */,
+				6014A2FA30E58ECF003CE980 /* lv2-plugin.map */,
+				6014A2FB30E58ECF003CE980 /* RubberBandLivePitchShifter.h */,
+				6014A2FC30E58ECF003CE980 /* RubberBandLivePitchShifter.cpp */,
+				6014A2FD30E58ECF003CE980 /* RubberBandPitchShifter.h */,
+				6014A2FE30E58ECF003CE980 /* RubberBandPitchShifter.cpp */,
+				6014A2FF30E58ECF003CE980 /* RubberBandR3PitchShifter.h */,
+				6014A30030E58ECF003CE980 /* RubberBandR3PitchShifter.cpp */,
+			);
+			path = "ladspa-lv2";
+			sourceTree = "<group>";
+		};
+		6014A30330E58ECF003CE980 /* main */ = {
+			isa = PBXGroup;
+			children = (
+				6014A30230E58ECF003CE980 /* main.cpp */,
+			);
+			path = main;
+			sourceTree = "<group>";
+		};
+		6014A30730E58ECF003CE980 /* deploy */ = {
+			isa = PBXGroup;
+			children = (
+				6014A30430E58ECF003CE980 /* macos.sh */,
+				6014A30530E58ECF003CE980 /* source.sh */,
+				6014A30630E58ECF003CE980 /* win.bat */,
+			);
+			path = deploy;
+			sourceTree = "<group>";
+		};
+		6014A30A30E58ECF003CE980 /* docker */ = {
+			isa = PBXGroup;
+			children = (
+				6014A30830E58ECF003CE980 /* Dockerfile.in */,
+				6014A30930E58ECF003CE980 /* run.sh */,
+			);
+			path = docker;
+			sourceTree = "<group>";
+		};
+		6014A31230E58ECF003CE980 /* otherbuilds */ = {
+			isa = PBXGroup;
+			children = (
+				6014A30730E58ECF003CE980 /* deploy */,
+				6014A30A30E58ECF003CE980 /* docker */,
+				6014A30B30E58ECF003CE980 /* Android.mk */,
+				6014A30C30E58ECF003CE980 /* check.sh */,
+				6014A30D30E58ECF003CE980 /* Makefile.ios */,
+				6014A30E30E58ECF003CE980 /* Makefile.linux */,
+				6014A30F30E58ECF003CE980 /* Makefile.macos */,
+				6014A31030E58ECF003CE980 /* Makefile.macos-universal */,
+				6014A31130E58ECF003CE980 /* rubberband-library.vcxproj */,
+			);
+			path = otherbuilds;
+			sourceTree = "<group>";
+		};
+		6014A31630E58ECF003CE980 /* rubberband */ = {
+			isa = PBXGroup;
+			children = (
+				6014A31330E58ECF003CE980 /* rubberband-c.h */,
+				6014A31430E58ECF003CE980 /* RubberBandLiveShifter.h */,
+				6014A31530E58ECF003CE980 /* RubberBandStretcher.h */,
+			);
+			path = rubberband;
+			sourceTree = "<group>";
+		};
+		6014A31830E58ECF003CE980 /* single */ = {
+			isa = PBXGroup;
+			children = (
+				6014A31730E58ECF003CE980 /* RubberBandSingle.cpp */,
+			);
+			path = single;
+			sourceTree = "<group>";
+		};
+		6014A33830E58ECF003CE980 /* common */ = {
+			isa = PBXGroup;
+			children = (
+				6014A31930E58ECF003CE980 /* Allocators.h */,
+				6014A31A30E58ECF003CE980 /* Allocators.cpp */,
+				6014A31B30E58ECF003CE980 /* BQResampler.h */,
+				6014A31C30E58ECF003CE980 /* BQResampler.cpp */,
+				6014A31D30E58ECF003CE980 /* FFT.h */,
+				6014A31E30E58ECF003CE980 /* FFT.cpp */,
+				6014A31F30E58ECF003CE980 /* FixedVector.h */,
+				6014A32030E58ECF003CE980 /* HistogramFilter.h */,
+				6014A32130E58ECF003CE980 /* Log.h */,
+				6014A32230E58ECF003CE980 /* Log.cpp */,
+				6014A32330E58ECF003CE980 /* mathmisc.h */,
+				6014A32430E58ECF003CE980 /* mathmisc.cpp */,
+				6014A32530E58ECF003CE980 /* MovingMedian.h */,
+				6014A32630E58ECF003CE980 /* Profiler.h */,
+				6014A32730E58ECF003CE980 /* Profiler.cpp */,
+				6014A32830E58ECF003CE980 /* Resampler.h */,
+				6014A32930E58ECF003CE980 /* Resampler.cpp */,
+				6014A32A30E58ECF003CE980 /* RingBuffer.h */,
+				6014A32B30E58ECF003CE980 /* SampleFilter.h */,
+				6014A32C30E58ECF003CE980 /* Scavenger.h */,
+				6014A32D30E58ECF003CE980 /* SingleThreadRingBuffer.h */,
+				6014A32E30E58ECF003CE980 /* StretchCalculator.h */,
+				6014A32F30E58ECF003CE980 /* StretchCalculator.cpp */,
+				6014A33030E58ECF003CE980 /* sysutils.h */,
+				6014A33130E58ECF003CE980 /* sysutils.cpp */,
+				6014A33230E58ECF003CE980 /* Thread.h */,
+				6014A33330E58ECF003CE980 /* Thread.cpp */,
+				6014A33430E58ECF003CE980 /* VectorOps.h */,
+				6014A33530E58ECF003CE980 /* VectorOpsComplex.h */,
+				6014A33630E58ECF003CE980 /* VectorOpsComplex.cpp */,
+				6014A33730E58ECF003CE980 /* Window.h */,
+			);
+			path = common;
+			sourceTree = "<group>";
+		};
+		6014A33A30E58ECF003CE980 /* float_cast */ = {
+			isa = PBXGroup;
+			children = (
+				6014A33930E58ECF003CE980 /* float_cast.h */,
+			);
+			path = float_cast;
+			sourceTree = "<group>";
+		};
+		6014A33F30E58ECF003CE980 /* getopt */ = {
+			isa = PBXGroup;
+			children = (
+				6014A33B30E58ECF003CE980 /* getopt.h */,
+				6014A33C30E58ECF003CE980 /* getopt.c */,
+				6014A33D30E58ECF003CE980 /* getopt_long.c */,
+				6014A33E30E58ECF003CE980 /* unistd.h */,
+			);
+			path = getopt;
+			sourceTree = "<group>";
+		};
+		6014A34730E58ECF003CE980 /* kissfft */ = {
+			isa = PBXGroup;
+			children = (
+				6014A34030E58ECF003CE980 /* _kiss_fft_guts.h */,
+				6014A34130E58ECF003CE980 /* COPYING */,
+				6014A34230E58ECF003CE980 /* kiss_fft.h */,
+				6014A34330E58ECF003CE980 /* kiss_fft.c */,
+				6014A34430E58ECF003CE980 /* kiss_fft_log.h */,
+				6014A34530E58ECF003CE980 /* kiss_fftr.h */,
+				6014A34630E58ECF003CE980 /* kiss_fftr.c */,
+			);
+			path = kissfft;
+			sourceTree = "<group>";
+		};
+		6014A34A30E58ECF003CE980 /* pommier */ = {
+			isa = PBXGroup;
+			children = (
+				6014A34830E58ECF003CE980 /* neon_mathfun.h */,
+				6014A34930E58ECF003CE980 /* sse_mathfun.h */,
+			);
+			path = pommier;
+			sourceTree = "<group>";
+		};
+		6014A34E30E58ECF003CE980 /* speex */ = {
+			isa = PBXGroup;
+			children = (
+				6014A34B30E58ECF003CE980 /* COPYING */,
+				6014A34C30E58ECF003CE980 /* resample.c */,
+				6014A34D30E58ECF003CE980 /* speex_resampler.h */,
+			);
+			path = speex;
+			sourceTree = "<group>";
+		};
+		6014A34F30E58ECF003CE980 /* ext */ = {
+			isa = PBXGroup;
+			children = (
+				6014A33A30E58ECF003CE980 /* float_cast */,
+				6014A33F30E58ECF003CE980 /* getopt */,
+				6014A34730E58ECF003CE980 /* kissfft */,
+				6014A34A30E58ECF003CE980 /* pommier */,
+				6014A34E30E58ECF003CE980 /* speex */,
+			);
+			path = ext;
+			sourceTree = "<group>";
+		};
+		6014A36030E58ECF003CE980 /* faster */ = {
+			isa = PBXGroup;
+			children = (
+				6014A35030E58ECF003CE980 /* AudioCurveCalculator.h */,
+				6014A35130E58ECF003CE980 /* AudioCurveCalculator.cpp */,
+				6014A35230E58ECF003CE980 /* CompoundAudioCurve.h */,
+				6014A35330E58ECF003CE980 /* CompoundAudioCurve.cpp */,
+				6014A35430E58ECF003CE980 /* HighFrequencyAudioCurve.h */,
+				6014A35530E58ECF003CE980 /* HighFrequencyAudioCurve.cpp */,
+				6014A35630E58ECF003CE980 /* PercussiveAudioCurve.h */,
+				6014A35730E58ECF003CE980 /* PercussiveAudioCurve.cpp */,
+				6014A35830E58ECF003CE980 /* R2Stretcher.h */,
+				6014A35930E58ECF003CE980 /* R2Stretcher.cpp */,
+				6014A35A30E58ECF003CE980 /* SilentAudioCurve.h */,
+				6014A35B30E58ECF003CE980 /* SilentAudioCurve.cpp */,
+				6014A35C30E58ECF003CE980 /* SincWindow.h */,
+				6014A35D30E58ECF003CE980 /* StretcherChannelData.h */,
+				6014A35E30E58ECF003CE980 /* StretcherChannelData.cpp */,
+				6014A35F30E58ECF003CE980 /* StretcherProcess.cpp */,
+			);
+			path = faster;
+			sourceTree = "<group>";
+		};
+		6014A36A30E58ECF003CE980 /* finer */ = {
+			isa = PBXGroup;
+			children = (
+				6014A36130E58ECF003CE980 /* BinClassifier.h */,
+				6014A36230E58ECF003CE980 /* BinSegmenter.h */,
+				6014A36330E58ECF003CE980 /* Guide.h */,
+				6014A36430E58ECF003CE980 /* Peak.h */,
+				6014A36530E58ECF003CE980 /* PhaseAdvance.h */,
+				6014A36630E58ECF003CE980 /* R3LiveShifter.h */,
+				6014A36730E58ECF003CE980 /* R3LiveShifter.cpp */,
+				6014A36830E58ECF003CE980 /* R3Stretcher.h */,
+				6014A36930E58ECF003CE980 /* R3Stretcher.cpp */,
+			);
+			path = finer;
+			sourceTree = "<group>";
+		};
+		6014A36C30E58ECF003CE980 /* jni */ = {
+			isa = PBXGroup;
+			children = (
+				6014A36B30E58ECF003CE980 /* RubberBandStretcherJNI.cpp */,
+			);
+			path = jni;
+			sourceTree = "<group>";
+		};
+		6014A37830E58ECF003CE980 /* test */ = {
+			isa = PBXGroup;
+			children = (
+				6014A36D30E58ECF003CE980 /* test.cpp */,
+				6014A36E30E58ECF003CE980 /* TestAllocators.cpp */,
+				6014A36F30E58ECF003CE980 /* TestBinClassifier.cpp */,
+				6014A37030E58ECF003CE980 /* TestFFT.cpp */,
+				6014A37130E58ECF003CE980 /* TestLiveShifter.cpp */,
+				6014A37230E58ECF003CE980 /* TestResampler.cpp */,
+				6014A37330E58ECF003CE980 /* TestSignalBits.cpp */,
+				6014A37430E58ECF003CE980 /* TestStretchCalculator.cpp */,
+				6014A37530E58ECF003CE980 /* TestStretcher.cpp */,
+				6014A37630E58ECF003CE980 /* TestVectorOps.cpp */,
+				6014A37730E58ECF003CE980 /* TestVectorOpsComplex.cpp */,
+			);
+			path = test;
+			sourceTree = "<group>";
+		};
+		6014A37C30E58ECF003CE980 /* src */ = {
+			isa = PBXGroup;
+			children = (
+				6014A33830E58ECF003CE980 /* common */,
+				6014A34F30E58ECF003CE980 /* ext */,
+				6014A36030E58ECF003CE980 /* faster */,
+				6014A36A30E58ECF003CE980 /* finer */,
+				6014A36C30E58ECF003CE980 /* jni */,
+				6014A37830E58ECF003CE980 /* test */,
+				6014A37930E58ECF003CE980 /* rubberband-c.cpp */,
+				6014A37A30E58ECF003CE980 /* RubberBandLiveShifter.cpp */,
+				6014A37B30E58ECF003CE980 /* RubberBandStretcher.cpp */,
+			);
+			path = src;
+			sourceTree = "<group>";
+		};
+		6014A38330E58ECF003CE980 /* vamp */ = {
+			isa = PBXGroup;
+			children = (
+				6014A37D30E58ECF003CE980 /* libmain.cpp */,
+				6014A37E30E58ECF003CE980 /* RubberBandVampPlugin.h */,
+				6014A37F30E58ECF003CE980 /* RubberBandVampPlugin.cpp */,
+				6014A38030E58ECF003CE980 /* vamp-plugin.list */,
+				6014A38130E58ECF003CE980 /* vamp-plugin.map */,
+				6014A38230E58ECF003CE980 /* vamp-rubberband.cat */,
+			);
+			path = vamp;
+			sourceTree = "<group>";
+		};
+		6014A39030E58ECF003CE980 /* rubberband */ = {
+			isa = PBXGroup;
+			children = (
+				6014A2CB30E58ECF003CE980 /* .github */,
+				6014A2D230E58ECF003CE980 /* com */,
+				6014A2DA30E58ECF003CE980 /* cross */,
+				6014A2EF30E58ECF003CE980 /* dotnet */,
+				6014A30130E58ECF003CE980 /* ladspa-lv2 */,
+				6014A30330E58ECF003CE980 /* main */,
+				6014A31230E58ECF003CE980 /* otherbuilds */,
+				6014A31630E58ECF003CE980 /* rubberband */,
+				6014A31830E58ECF003CE980 /* single */,
+				6014A37C30E58ECF003CE980 /* src */,
+				6014A38330E58ECF003CE980 /* vamp */,
+				6014A38430E58ECF003CE980 /* .build.yml */,
+				6014A38530E58ECF003CE980 /* .hgignore */,
+				6014A38630E58ECF003CE980 /* .hgtags */,
+				6014A38730E58ECF003CE980 /* CHANGELOG */,
+				6014A38830E58ECF003CE980 /* COMPILING.md */,
+				6014A38930E58ECF003CE980 /* CONTRIBUTING.md */,
+				6014A38A30E58ECF003CE980 /* COPYING */,
+				6014A38B30E58ECF003CE980 /* Doxyfile */,
+				6014A38C30E58ECF003CE980 /* meson.build */,
+				6014A38D30E58ECF003CE980 /* meson_options.txt */,
+				6014A38E30E58ECF003CE980 /* README.md */,
+				6014A38F30E58ECF003CE980 /* rubberband.pc.in */,
+			);
+			path = rubberband;
+			sourceTree = "<group>";
+		};
 		60DB6C742DE0DB210001DA80 = {
 			isa = PBXGroup;
 			children = (
+				6014A39030E58ECF003CE980 /* rubberband */,
 				60DB6C7F2DE0DB210001DA80 /* Racc */,
 				60DB6C8E2DE0DB230001DA80 /* RaccTests */,
 				60DB6C982DE0DB230001DA80 /* RaccUITests */,
@@ -261,6 +856,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6014A39230E58F7A003CE980 /* RubberBandSingle.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -422,6 +1018,7 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/rubberband";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -437,12 +1034,17 @@
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 15.4;
 				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					Accelerate,
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.rikner.Racc;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "Racc/Racc-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
 				XROS_DEPLOYMENT_TARGET = 2.4;
@@ -461,6 +1063,7 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/rubberband";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -476,12 +1079,17 @@
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 15.4;
 				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					Accelerate,
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.rikner.Racc;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "Racc/Racc-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
 				XROS_DEPLOYMENT_TARGET = 2.4;

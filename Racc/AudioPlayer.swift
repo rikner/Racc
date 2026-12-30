@@ -4,13 +4,22 @@ class AudioPlayer: ObservableObject {
     var audioFile: AVAudioFile?
     
     private var engine: AVAudioEngine
-    private let playerNode = AVAudioPlayerNode()
-    private let speedControl = AVAudioUnitVarispeed()
+    /// Time-stretching source: changes playback speed while keeping the pitch stable.
+    private let stretchSource: TimeStretchSource
+    private let sourceNode: AVAudioSourceNode
+    /// Incremented on every load so a slow, outdated decode can't replace a newer track.
+    private var loadGeneration = 0
     private let equalizerNode = AVAudioUnitEQ(numberOfBands: 3)
     
     let mixerNode = AVAudioMixerNode()
 
     @Published private(set) var isPlaying: Bool = false
+
+    /// Key lock: when on, speed changes keep the original pitch (time-stretching).
+    /// When off, pitch follows speed like a turntable.
+    @Published var isKeyLockEnabled: Bool = true {
+        didSet { stretchSource.isKeyLocked = isKeyLockEnabled }
+    }
     
     /// Configure EQ Bands (Low, Mid, High)
     private func configureEqualizer() {
@@ -40,25 +49,28 @@ class AudioPlayer: ObservableObject {
 
     init(attachTo engine: AVAudioEngine, toBus bus: AVAudioNodeBus) {
         self.engine = engine
-        
-        engine.attach(playerNode)
+
+        // Render at the hardware rate so the engine doesn't resample our output.
+        let hardwareSampleRate = engine.outputNode.outputFormat(forBus: 0).sampleRate
+        let stretchSource = TimeStretchSource(sampleRate: hardwareSampleRate > 0 ? hardwareSampleRate : 44_100)
+        self.stretchSource = stretchSource
+        self.sourceNode = AVAudioSourceNode(format: stretchSource.format) { isSilence, _, frameCount, bufferList in
+            stretchSource.render(isSilence: isSilence, frameCount: frameCount, bufferList: bufferList)
+        }
+
+        engine.attach(sourceNode)
         engine.attach(mixerNode)
-        engine.attach(speedControl)
         engine.attach(equalizerNode)
         
         configureEqualizer()
 
-        // Player -> SpeedControl
-        let playerOutputFormat = playerNode.outputFormat(forBus: 0)
-        engine.connect(playerNode, to: speedControl, format: playerOutputFormat)
-        
-        // SpeedControl -> Equalizer
-        let speedControlOutputFormat = speedControl.outputFormat(forBus: 0)
-        engine.connect(speedControl, to: equalizerNode, format: speedControlOutputFormat)
+        // Time-stretching Source -> Equalizer
+        engine.connect(sourceNode, to: equalizerNode, format: stretchSource.format)
         
         // Equalizer -> This player's MixerNode
-        let equalizerOutputFormat = equalizerNode.outputFormat(forBus: 0)
-        engine.connect(equalizerNode, to: mixerNode, format: equalizerOutputFormat)
+        // Effect units can't resample, so the EQ's output must use the same format as its input.
+        // (Its default output format is 44.1 kHz, which fails if the source runs at e.g. 48 kHz.)
+        engine.connect(equalizerNode, to: mixerNode, format: stretchSource.format)
 
         // This player's MixerNode -> Engine's MainMixerNode (or another upstream mixer) on the specified bus
         let mixerOutputFormat = mixerNode.outputFormat(forBus: 0)
@@ -72,23 +84,39 @@ class AudioPlayer: ObservableObject {
     }
 
     func loadFile(url: URL) {
-        guard playerNode.engine == engine else {
-             return print("AudioPlayer: PlayerNode not attached to the assigned engine. Cannot load file.")
+        guard sourceNode.engine == engine else {
+             return print("AudioPlayer: SourceNode not attached to the assigned engine. Cannot load file.")
         }
 
         do {
             audioFile = try AVAudioFile(forReading: url)
-            guard let audioFile = audioFile else {
-                return
-            }
-            playerNode.stop()
-            playerNode.scheduleFile(audioFile, at: nil, completionHandler: {
-                print("AudioPlayer: \(url.lastPathComponent) finished playing.")
-            })
-            print("AudioPlayer: Loaded file \(url.lastPathComponent)")
         } catch {
-            print("AudioPlayer: Error loading audio file \(url.lastPathComponent): \(error.localizedDescription)")
+            return print("AudioPlayer: Error loading audio file \(url.lastPathComponent): \(error.localizedDescription)")
         }
+
+        stop()
+        stretchSource.setBuffer(nil)
+
+        // Decoding the whole track takes a moment, so do it off the main thread.
+        loadGeneration += 1
+        let generation = loadGeneration
+        let format = stretchSource.format
+        Task.detached(priority: .userInitiated) { [weak self] in
+            do {
+                let buffer = try TimeStretchSource.decode(url: url, to: format)
+                await self?.installDecodedBuffer(buffer, generation: generation, url: url)
+            } catch {
+                print("AudioPlayer: Error decoding audio file \(url.lastPathComponent): \(error.localizedDescription)")
+            }
+        }
+    }
+
+    /// Hands a decoded track to the stretcher, unless a newer load has started meanwhile.
+    @MainActor
+    private func installDecodedBuffer(_ buffer: AVAudioPCMBuffer, generation: Int, url: URL) {
+        guard loadGeneration == generation else { return }
+        stretchSource.setBuffer(buffer)
+        print("AudioPlayer: Loaded file \(url.lastPathComponent)")
     }
     
     func setVolume(_ volume: Float) {
@@ -98,7 +126,8 @@ class AudioPlayer: ObservableObject {
     func setModWheel(value: Float) {
         let a: Float = 0.8
         let b: Float = 1.2
-        speedControl.rate = a + (value * (b - a))
+        // Rubber Band changes the tempo without changing the pitch.
+        stretchSource.rate = Double(a + (value * (b - a)))
     }
     
     private func mapToDB(_ value: Float) -> Float {
@@ -130,18 +159,18 @@ class AudioPlayer: ObservableObject {
             return print("AudioPlayer: Cannot play. No audio file loaded.")
         }
         
-        guard playerNode.engine == engine else {
+        guard sourceNode.engine == engine else {
             print("AudioPlayer: Cannot play. Node not attached to its assigned engine.")
             return
         }
 
-        if !playerNode.isPlaying {
+        if !stretchSource.isPlaying {
             do {
                 if !engine.isRunning {
                     try engine.start()
                 }
-                playerNode.play()
-                isPlaying = playerNode.isPlaying
+                stretchSource.isPlaying = true
+                isPlaying = true
                 print("AudioPlayer: Play command issued.")
             } catch {
                 print("AudioPlayer: Error playing audio: \(error.localizedDescription)")
@@ -150,16 +179,16 @@ class AudioPlayer: ObservableObject {
     }
 
     func pause() {
-        if playerNode.isPlaying {
-            playerNode.pause()
-            isPlaying = playerNode.isPlaying
+        if stretchSource.isPlaying {
+            stretchSource.isPlaying = false
+            isPlaying = false
         }
     }
 
+    /// Stops playback and rewinds to the start of the track.
     func stop() {
-        if playerNode.isPlaying {
-            playerNode.stop()
-            isPlaying = playerNode.isPlaying
-        }
+        stretchSource.isPlaying = false
+        stretchSource.rewind()
+        isPlaying = false
     }
 }

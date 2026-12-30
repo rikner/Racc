@@ -125,6 +125,8 @@ struct DeckView: View {
                 }
                 .frame(maxWidth: .infinity)
             }
+
+            KeyLockButton(isOn: $audioPlayer.isKeyLockEnabled, accent: accent)
         }
     }
 
@@ -215,6 +217,29 @@ struct Equalizer: View {
             .backgroundColor(Theme.controlTrack)
             .foregroundColor(accent)
             .frame(maxHeight: maxHeight)
+    }
+}
+
+
+/// Toggles key lock: when lit, the pitch stays the same while the speed changes.
+struct KeyLockButton: View {
+    @Binding var isOn: Bool
+    var accent: Color = Theme.deckA
+
+    var body: some View {
+        Button {
+            isOn.toggle()
+        } label: {
+            Label("Key", systemImage: isOn ? "lock.fill" : "lock.open")
+                .labelStyle(.titleAndIcon)
+                .font(.legend())
+                .frame(height: 16)
+        }
+        .buttonStyle(DeckButtonStyle(accent: accent, isActive: isOn))
+        .help(isOn ? "Key lock on: pitch stays the same when changing speed"
+                   : "Key lock off: pitch follows speed")
+        .accessibilityLabel("Key lock")
+        .accessibilityValue(isOn ? "On" : "Off")
     }
 }
 
