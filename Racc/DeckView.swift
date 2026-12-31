@@ -20,6 +20,8 @@ struct DeckView: View {
 
     @State private var audioFileURL: URL?
     @State private var sampleBuffer: SampleBuffer?
+    /// Target position (0...1) while dragging on the waveform; nil when not dragging.
+    @State private var seekPreview: Double?
     @State var isPlaying = false
     @State var pitchFaderValue: Float = 0.5
     @State var lowEqKnobValue: Float = 0
@@ -54,12 +56,25 @@ struct DeckView: View {
     }
 
     private var trackTitle: some View {
-        Text(audioFileURL?.lastPathComponent ?? "— no track loaded —")
-            .font(.system(size: 11, weight: .medium, design: .monospaced))
-            .foregroundStyle(audioFileURL == nil ? Theme.textDim : Theme.textSecondary)
-            .lineLimit(1)
-            .truncationMode(.middle)
-            .frame(maxWidth: .infinity, alignment: .leading)
+        HStack(spacing: 8) {
+            Text(audioFileURL?.lastPathComponent ?? "— no track loaded —")
+                .font(.system(size: 11, weight: .medium, design: .monospaced))
+                .foregroundStyle(audioFileURL == nil ? Theme.textDim : Theme.textSecondary)
+                .lineLimit(1)
+                .truncationMode(.middle)
+                .frame(maxWidth: .infinity, alignment: .leading)
+
+            if audioFileURL != nil {
+                // The text only changes once per second, so 10 updates per second is plenty.
+                // While dragging on the waveform, show the target time instead.
+                TimelineView(.animation(minimumInterval: 0.1, paused: !audioPlayer.isPlaying)) { _ in
+                    PlaybackTimeLabel(
+                        elapsed: seekPreview.map { $0 * audioPlayer.duration } ?? audioPlayer.currentTime,
+                        duration: audioPlayer.duration
+                    )
+                }
+            }
+        }
     }
 
     private var waveForm: some View {
@@ -80,6 +95,25 @@ struct DeckView: View {
                             .fill(accent.opacity(0.35))
                             .frame(height: 1)
                     }
+                    .overlay {
+                        // The position isn't @Published, so poll it every frame while playing.
+                        // Scoped tightly so only the playhead redraws, not the waveform.
+                        TimelineView(.animation(paused: !audioPlayer.isPlaying)) { _ in
+                            Playhead(progress: audioPlayer.progress)
+                        }
+                    }
+                    .overlay {
+                        if let seekPreview {
+                            Playhead(progress: seekPreview, color: accent)
+                        }
+                    }
+                    .overlay {
+                        GeometryReader { proxy in
+                            Color.clear
+                                .contentShape(Rectangle())
+                                .gesture(seekGesture(in: proxy.size))
+                        }
+                    }
             } else if let error = loadingError {
                 Text(error.localizedDescription)
                     .font(.legend())
@@ -95,6 +129,32 @@ struct DeckView: View {
         .frame(maxWidth: .infinity)
         .frame(height: waveformHeight)
         .wellStyle()
+    }
+
+    /// Click/tap jumps straight to that spot. Dragging shows a ghost playhead and the
+    /// target time while the music keeps playing; the jump happens on release.
+    /// Dragging well above or below the waveform cancels.
+    private func seekGesture(in size: CGSize) -> some Gesture {
+        let cancelMargin: CGFloat = 40
+
+        func isCancelled(_ location: CGPoint) -> Bool {
+            location.y < -cancelMargin || location.y > size.height + cancelMargin
+        }
+
+        return DragGesture(minimumDistance: 0)
+            .onChanged { value in
+                guard size.width > 0, !isCancelled(value.location) else {
+                    seekPreview = nil
+                    return
+                }
+                seekPreview = min(max(value.location.x / size.width, 0), 1)
+            }
+            .onEnded { value in
+                if let target = seekPreview, !isCancelled(value.location) {
+                    audioPlayer.seek(toProgress: target)
+                }
+                seekPreview = nil
+            }
     }
 
     @ViewBuilder
@@ -217,6 +277,52 @@ struct Equalizer: View {
             .backgroundColor(Theme.controlTrack)
             .foregroundColor(accent)
             .frame(maxHeight: maxHeight)
+    }
+}
+
+
+/// Vertical line marking a playback position over the waveform.
+struct Playhead: View {
+    /// Position as a fraction of the track (0...1).
+    let progress: Double
+    var color: Color = Theme.textPrimary
+
+    var body: some View {
+        GeometryReader { proxy in
+            Rectangle()
+                .fill(color)
+                .frame(width: 2)
+                .shadow(color: .black.opacity(0.6), radius: 2)
+                .offset(x: progress * proxy.size.width - 1)
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}
+
+
+/// Elapsed and remaining time of a track, e.g. "1:23  -2:45".
+struct PlaybackTimeLabel: View {
+    let elapsed: TimeInterval
+    let duration: TimeInterval
+
+    var body: some View {
+        let remaining = max(duration - elapsed, 0)
+
+        HStack(spacing: 8) {
+            Text(Self.format(elapsed))
+                .foregroundStyle(Theme.textSecondary)
+            Text(verbatim: "-" + Self.format(remaining))
+                .foregroundStyle(Theme.textDim)
+        }
+        .font(.system(size: 11, weight: .medium, design: .monospaced))
+        .monospacedDigit()
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Elapsed \(Self.format(elapsed)), remaining \(Self.format(remaining))")
+    }
+
+    private static func format(_ seconds: TimeInterval) -> String {
+        Duration.seconds(seconds.rounded(.down)).formatted(.time(pattern: .minuteSecond))
     }
 }
 

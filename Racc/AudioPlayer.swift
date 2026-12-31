@@ -21,6 +21,37 @@ class AudioPlayer: ObservableObject {
         didSet { stretchSource.isKeyLocked = isKeyLockEnabled }
     }
     
+    // MARK: Playback position
+    // Not @Published: the position changes on every audio buffer. Poll these from
+    // the UI instead (e.g. with a TimelineView) while the deck is playing.
+
+    /// Length of the loaded track in seconds, or 0 if no track is loaded.
+    var duration: TimeInterval {
+        guard let audioFile else { return 0 }
+        return Double(audioFile.length) / audioFile.fileFormat.sampleRate
+    }
+
+    /// Current playback position in seconds.
+    var currentTime: TimeInterval {
+        Double(stretchSource.framesPlayed) / stretchSource.format.sampleRate
+    }
+
+    /// Current playback position as a fraction of the track (0...1).
+    var progress: Double {
+        let total = stretchSource.totalFrames
+        guard total > 0 else { return 0 }
+        return min(max(Double(stretchSource.framesPlayed) / Double(total), 0), 1)
+    }
+
+    /// Jumps to a position given as a fraction of the track (0...1). Works while playing
+    /// (with a short crossfade) and while paused. Ignored until the track has finished decoding.
+    func seek(toProgress fraction: Double) {
+        let total = stretchSource.totalFrames
+        guard total > 0 else { return }
+        let clamped = min(max(fraction, 0), 1)
+        stretchSource.seek(to: Int(clamped * Double(total)))
+    }
+
     /// Configure EQ Bands (Low, Mid, High)
     private func configureEqualizer() {
         // Band 0: Low Shelf
@@ -103,7 +134,7 @@ class AudioPlayer: ObservableObject {
         let format = stretchSource.format
         Task.detached(priority: .userInitiated) { [weak self] in
             do {
-                let buffer = try TimeStretchSource.decode(url: url, to: format)
+                let buffer = try AudioFileDecoder.decode(url: url, to: format)
                 await self?.installDecodedBuffer(buffer, generation: generation, url: url)
             } catch {
                 print("AudioPlayer: Error decoding audio file \(url.lastPathComponent): \(error.localizedDescription)")
