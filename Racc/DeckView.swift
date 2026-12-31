@@ -235,13 +235,22 @@ struct DeckView: View {
                 audioPlayer.loadFile(url: url)
 
                 Task.detached(priority: .userInitiated) {
-                    if let audioFile = await audioPlayer.audioFile,
-                       let samples: [[Float]] = audioFile.floatChannelData()
-                    {
-                        await MainActor.run {
-                            sampleBuffer = SampleBuffer(samples: samples[0])
-                            isLoadingFile = false
+                    // A loudness overview instead of raw peaks, so loud masters don't
+                    // render as a solid block (see WaveformEnvelope).
+                    let result = Result {
+                        WaveformEnvelope.waveformSamples(from: try WaveformEnvelope.compute(url: url))
+                    }
+                    await MainActor.run {
+                        // Ignore results for a track that has since been replaced.
+                        guard audioFileURL == url else { return }
+                        switch result {
+                        case .success(let samples):
+                            sampleBuffer = SampleBuffer(samples: samples)
+                        case .failure(let error):
+                            sampleBuffer = nil
+                            loadingError = error
                         }
+                        isLoadingFile = false
                     }
                 }
             } else {
