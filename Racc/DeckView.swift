@@ -1,6 +1,5 @@
 import SwiftUI
 import Controls
-import Waveform
 
 enum DeckLayout {
     case left, right
@@ -19,7 +18,8 @@ struct DeckView: View {
     @State private var loadingError: Error?
 
     @State private var audioFileURL: URL?
-    @State private var sampleBuffer: SampleBuffer?
+    /// Loudness overview of the loaded track, drawn by `WaveformView`.
+    @State private var envelope: [Float]?
     /// Target position (0...1) while dragging on the waveform; nil when not dragging.
     @State private var seekPreview: Double?
     @State var isPlaying = false
@@ -86,9 +86,8 @@ struct DeckView: View {
                     .font(.legend())
                     .tint(accent)
                     .foregroundStyle(Theme.textSecondary)
-            } else if let sampleBuffer = sampleBuffer {
-                Waveform(samples: sampleBuffer)
-                    .foregroundColor(accent)
+            } else if let envelope {
+                WaveformView(envelope: envelope, color: accent)
                     .overlay(alignment: .center) {
                         // Centre line, so quiet passages still read as a signal.
                         Rectangle()
@@ -237,17 +236,15 @@ struct DeckView: View {
                 Task.detached(priority: .userInitiated) {
                     // A loudness overview instead of raw peaks, so loud masters don't
                     // render as a solid block (see WaveformEnvelope).
-                    let result = Result {
-                        WaveformEnvelope.waveformSamples(from: try WaveformEnvelope.compute(url: url))
-                    }
+                    let result = Result { try WaveformEnvelope.compute(url: url) }
                     await MainActor.run {
                         // Ignore results for a track that has since been replaced.
                         guard audioFileURL == url else { return }
                         switch result {
-                        case .success(let samples):
-                            sampleBuffer = SampleBuffer(samples: samples)
+                        case .success(let values):
+                            envelope = values
                         case .failure(let error):
-                            sampleBuffer = nil
+                            envelope = nil
                             loadingError = error
                         }
                         isLoadingFile = false
@@ -255,7 +252,7 @@ struct DeckView: View {
                 }
             } else {
                 audioPlayer.stop()
-                sampleBuffer = nil
+                envelope = nil
                 isLoadingFile = false
                 loadingError = nil
             }

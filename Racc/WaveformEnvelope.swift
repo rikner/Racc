@@ -65,11 +65,4 @@ enum WaveformEnvelope {
         }
         return envelope
     }
-
-    /// Converts an envelope into the sample layout the `Waveform` view expects. It draws
-    /// the min/max of neighbouring samples, so `[+v, -v]` pairs render as a band of
-    /// height `v` mirrored around the centre line.
-    static func waveformSamples(from envelope: [Float]) -> [Float] {
-        envelope.flatMap { [$0, -$0] }
-    }
 }
